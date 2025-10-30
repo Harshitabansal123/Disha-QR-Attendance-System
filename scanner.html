@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+  </head>
+  <body>
+    <h2>📷 Disha 4.0 Attendance Scanner</h2>
+    <div id="reader" style="width:300px;"></div>
+    <div id="result" style="margin-top:20px; font-weight:bold;"></div>
+
+    <script>
+      function onScanSuccess(decodedText) {
+        google.script.run
+          .withSuccessHandler(function(response) {
+            document.getElementById("result").innerHTML = response;
+          })
+          .markAttendance(decodedText);
+      }
+
+      const html5QrCode = new Html5Qrcode("reader");
+      html5QrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+        onScanSuccess
+      );
+    </script>
+  </body>
+</html>
